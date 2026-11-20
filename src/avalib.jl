@@ -197,4 +197,26 @@ function negbin_sample_avalanche(N, R, P)
     avch
 end
 
+function make_cached_negbin_avalanche_sampler(
+    P        = 1_000_000,
+    histsize = 10,
+    quant    = (x, y) ->
+        begin
+            (x, round(y,digits=2))
+        end
+    )
+
+    cache = Dict{Any,Any}()
+    function negbin_sample_avalanche_cached(N, R)
+        N, R = quant(N, R)
+        println(N,R)
+        println(cache, (N, R))
+        get!(cache, (N, R)) do
+            samples = negbin_sample_avalanche(N, R, P)
+            bin_centers, pdf = probability_from_samples(samples, histsize)
+            (bin_centers, pdf)
+        end
+    end
+end
+
 end
