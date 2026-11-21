@@ -18,35 +18,33 @@
 - Used the numerical $R(N)$ results from the previous step, tried to fit an analytical expression to $R(N)$.
 
 = Transformation Rules
-As stated in the overview, we transform the numerically obtained probability density functions as follows:
+As stated in the overview, we the numerically obtained probability density functions as follows:
 $
-    P(x[i]) = y[i] arrow.r P(x[i] N^(-D))= y[i] dot x^(tau)[i]
-$
-
-Assuming the analytic form of function $P(k)$ is:
-$
-    P(k) = k^(-gamma) F(1/N^D)
+    (x[i], y[i]) -> (x[i]/N^D, x^tau [i] y[i])
 $
 
-By applying the transformation we'll get:
+From what I've gathered, this is due to the finite-size scaling hypothesis:
 $
-    P(k N^(-D)) &= k^(-gamma) F(1/N^D) k^(tau)
-    \
-    P(s) &= (s N^D)^(tau-gamma) F(1/N^D)
+    P_N (k) = A k^(-gamma) F(k/N^D)
 $
 
-For equal $gamma$ and $tau$ we'll have:
+The PDF has cut-off expected at:
 $
-    P(k) = F(1/N^D)
+    k_c tilde N^D
 $
 
-Which is a constant in $k$ and only depends on $N$ and $D$.
+This implies the distribution behaves like a power law for $k << N^D$. Let us rewrite the finite-size scaling hypothesis to arrive at our transformation:
+$
+    u=k/N^D\
+    Q_N (u) = k^tau P_N (k) = k^(tau-gamma) A F(k/N^D)
+$
 
-// $
-//     P(k N^(-D)) = k^(tau-gamma) F
-//     \
-//     P(s) = (s N^D)^(tau-gamma) F
-// $
+For $gamma=tau$:
+$
+    Q_N (u) = A F(u)
+$
+
+Thus if we find the correct value of $gamma$ we will have basically obtained $F(u)$.
 
 = Visual Fit
 Wrote an interactive plotting module which provided an interface to see how the distributions transform in real time. It's available in `src/vislib.jl`.
@@ -109,5 +107,5 @@ $
 
 = Future Plans
 
-I aim to memoize the expensive simulation to enable better
-optimization and data fit.
+- Memoize (cache) the expensive simulation to enable better optimization and data fit.
+- Use maximum likelihood estimation (MLE) to find $gamma$ and set $tau$ equal to it. This will simplify the optimization problem as there'll be one less parameter to optimize for.
