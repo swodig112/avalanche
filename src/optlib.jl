@@ -12,8 +12,8 @@ REFR      = 1.01
 REFN      = 1500
 HISTSIZE  = 30
 
-ref_samp  = av.negbin_sample_avalanche(REFN, REFR, BATCHSIZE)
-ref_bin_centers, ref_pdf   = av.probability_from_samples(ref_samp, HISTSIZE)
+cached_sample_avalanche = av.make_cached_negbin_avalanche_sampler(BATCHSIZE, HISTSIZE, (x,y) -> (x,y))
+ref_bin_centers, ref_pdf   = cached_sample_avalanche(REFN, REFR)
 
 function convert_xy_with_τD(x, y, τ, D, N)
     return [x ./ N^D, y .* x.^τ]
@@ -21,11 +21,10 @@ end
 
 function error_from_reference(x, N)
     # println(x)
-    # R, τ, D = x
-    R = x[1]
-    τ, D, N = N
-    samples = av.negbin_sample_avalanche(N, R, BATCHSIZE)
-    bin_centers, pdf = av.probability_from_samples(samples, HISTSIZE)
+    R, τ, D = x
+    # R = x[1]
+    # τ, D, N = N
+    bin_centers, pdf = cached_sample_avalanche(N, R)
     x1, y1 = convert_xy_with_τD(ref_bin_centers, ref_pdf, τ, D, REFN)
     x2, y2 = convert_xy_with_τD(bin_centers, pdf, τ, D, N)
     
@@ -53,12 +52,12 @@ function callback(state, loss)
 end
 
 function opt()
-    x0 = [1.05]
+    x0 = [1.05, 1.5, 1.0]
     optf = OptimizationFunction(error_from_reference)
     prob = OptimizationProblem(
-        optf, x0, (1.5, 1.0, 100);
-        lb = [1.0],
-        ub = [1.15]
+        optf, x0, 200;
+        lb = [1.0, 0.0, 0.0],
+        ub = [1.15, 2.0, 2.0]
     )
     solve(
         prob,
