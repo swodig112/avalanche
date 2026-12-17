@@ -3,12 +3,9 @@
 #import "@preview/cetz:0.5.3"
 #import "@preview/beautiframe:0.4.7": *
 
-// Heading numbering
-#set heading(numbering: "1.1.")
-
 // Theorem environment configuration
 #beautiframe-setup(
-    style: "academic",
+    style: "classic",
 )
 #set document(
     title: "Avalanche Stage 1 Report",
@@ -126,8 +123,8 @@ function, we first introduce some definitions and theorems.
     $
     Where $X_t$ is the state the system is in after $t$ steps. It's trivial to show that:
     $
-        P(X_t -> X_t - 1) &= N/(R(N-X_t)+N)=p_X_t\
-        P(X_t -> X_t + 1) &= 1-P(X_t -> X_t - 1)=q_X_t
+        P(X_(t+1) = X_t - 1) &= N/(R(N-X_t)+N)=p_X_t\
+        P(X_(t+1) = X_t + 1) &= 1-P(X_t -> X_t - 1)=q_X_t
     $
 ]<def:markov>
 
@@ -197,6 +194,74 @@ function, we first introduce some definitions and theorems.
         h_i = 1
     $
 ]
+
+#definition[
+    The hitting time denotes the first time the process reaches a state.
+    For example, if the state equals $i$ at times $t_1,t_2,t_3...$, then $t_1$ is the hitting time.
+]
+
+#definition[
+    Assuming $X_i = i$, the probability that we *hit* $i-1$ after n steps is:
+    $
+        Q_i (T_(i-1)=n)
+    $
+    and the PGF becomes:
+    $
+        G_i (z) = sum_(n=1)^oo P_i (T_(i-1)=n)
+    $
+]
+
+// #theorem(name: [Going Down One Step])[
+//     $
+//         P_i (T_(i-1)=a) = cases(
+//         0 &"for even" a
+//          ,p_i q_i ^((a-1)\/2) &"for odd" a
+//         )
+//     $
+// ]
+
+To find the recurrence relation, we split the problem in two cases. The first one is when the first move is down; Then, it contributes the following term to the PGF:
+$
+    z p_i
+$
+
+Next, we assume the case it goes up. It contributes the following term:
+$
+    z q_i G_(i+1)(z) G_i (z)
+$
+
+Putting these together:
+$
+    G_i (z) = z p_i + z q_i G_(i+1)(z) G_i (z)
+$
+
+We can obtain a boundary condition and a recurrence relation:
+$
+    G_N (z) &= z p_N = z "only the first case contributes"\
+    G_i (z) &= (z p_i)/(1 - z q_i G_(i+1))
+$
+
+We can use these two to construct all the PGFs. For example:
+$
+    G_(N-1) (z) = (z p_(N-1)) / (1 - z^2  q_(N-1))
+$
+By expanding the denominator:
+$
+    G_(N-1) (z)
+        &= (z p_(N-1)) (1 + z^2  q_(N-1) + z^4  q_(N-1)^2+...)\
+        &= p_(N-1) (z + z^3  q_(N-1) + z^5  q_(N-1)^2+...)
+$
+
+Since the coefficients denote the probabilities:
+$
+    P_(N-1) (T_(N-2) = 1) &= p_(N-1)\
+    P_(N-1) (T_(N-2) = 3) &= p_(N-1) q_(N-1)\
+    P_(N-1) (T_(N-2) = 5) &= p_(N-1) q_(N-1)^2\
+    P_(N-1) (T_(N-2) = 7) &= p_(N-1) q_(N-1)^3\
+    dots
+$
+
+This can't be generalized to lower states. However, there's a similar PMF which equals $P_i$ at $i=N$ and $i=N-1$.
 
 == Rest
 Let $A$ be the number of active neurons which also designates the
