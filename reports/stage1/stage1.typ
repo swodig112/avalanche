@@ -1,11 +1,15 @@
 // #import "@preview/elsearticle:3.1.0": *
 #import "@preview/physica:0.9.8": *
 #import "@preview/cetz:0.5.3"
-#import "@preview/theoframe:0.4.5":*
-// #show: theoframe-setup
-#show: theoframe-setup.with(theme: (style: "box", color: rgb("#f673ff")))
-// #import "@preview/ctheorems:2.0.0": *
-// #show: thm-rules 
+#import "@preview/beautiframe:0.4.7": *
+
+// Heading numbering
+#set heading(numbering: "1.1.")
+
+// Theorem environment configuration
+#beautiframe-setup(
+    style: "academic",
+)
 #set document(
     title: "Avalanche Stage 1 Report",
     author: "Soroush Seirani G.",
@@ -115,7 +119,7 @@ To find an analytic expression for the avalanche probability mass
 function, we first introduce some definitions and theorems.
 
 
-#definition(name: [Markov Chain])[
+#definition[
     Let $X_t$ be our markov chain:
     $
         X := {X_0,X_1, X_2, ...}
@@ -127,13 +131,13 @@ function, we first introduce some definitions and theorems.
     $
 ]<def:markov>
 
-#definition(name: [Hitting Time])[
+#definition[
     $
         T_i := t "where" X_t = i "and" X_1,X_2,...,X_(t-1) != i
     $
 ]<def:hittime>
 
-#definition(name: [Probability Generating Function $H_i (z)$])[
+#definition[
     Assuming $X_0 = i$, the probability that we reach zero after n steps is:
     $
         P_i (T_0=n)
@@ -144,11 +148,11 @@ function, we first introduce some definitions and theorems.
     $
 ]<def:pgf>
 
-#definition(name: [$P_i (k,j)$])[
+#definition[
     The possibility of arriving at state $j$ after $k$ steps starting from $i$.
 ]
 
-#theorem(name: [Absorption to Zero])[
+#theorem(name: [Absorption to Zero], label: <thm:absorption>)[
     // $
     //     forall "initial state" i <= N, sum_(k=0)^oo P_i (k, i-1)=1
     // $
@@ -156,8 +160,8 @@ function, we first introduce some definitions and theorems.
     $
         forall "initial states" i <=N, H_i (1) = 1 
     $
-]<thm:absorption>
-#proof(name: [Proof of @thm:absorption])[
+]
+#proof[
     Starting from $i$, whether we move up or down, we have come one step closer to reaching zero. This allows us to write the recursion relation:
     $
         H_i (z) = z(p_i H_(i-1)(z) + q_i H_(i+1) (z))
@@ -167,7 +171,7 @@ function, we first introduce some definitions and theorems.
         H_0 (z) &= 1\
         H_N (z) &= z H_(N-1) (z)
     $
-    We start from the LHS of @thm:absorption:
+    We start from the LHS of #env-ref(<thm:absorption>):
     $
         H_i (1) = h_i = p_i h_(i-1) + q_i h_(i+1)
     $
@@ -190,7 +194,7 @@ function, we first introduce some definitions and theorems.
     $
     By continuing this until we get to $i=0$:
     $
-        h_i = 1 qed
+        h_i = 1
     $
 ]
 
