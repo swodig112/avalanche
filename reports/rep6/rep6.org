@@ -18,11 +18,11 @@
 # #+latex_header:   citecolor=blue,
 # #+latex_header:   urlcolor=blue
 # #+latex_header: }
-#+latex_header: \urlstyle{same} % keep URL font same as main text
-#+latex_header_extra:
-#+description:
-#+keywords:
-#+subtitle:
+# #+latex_header: \urlstyle{same} % keep URL font same as main text
+# #+latex_header_extra:
+# #+description:
+# #+keywords:
+# #+subtitle:
 #+author: Soroush Seirani G.
 #+latex_footnote_command: \footnote{%s%s}
 #+latex_engraved_theme:
