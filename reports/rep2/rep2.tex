@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 16:45
+% Created 2026-12-22 Tue 23:18
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -31,13 +31,13 @@
 
 \maketitle
 \section{Objectives}
-\label{sec:org4f6b30a}
+\label{sec:org980eb75}
 \begin{itemize}
 \item Fixing previous mistakes
 \item Replicate two graphs from the paper
 \end{itemize}
 \section{Fixing Previous mistakes}
-\label{sec:org38aba5c}
+\label{sec:org663f953}
 In the previous report, I had included a faulty graph of the
 simulation results. There were two problems with it:
 \begin{enumerate}
@@ -51,6 +51,14 @@ absent mindedly fitted \(A x^{3/2} + B\). That's fixed now as well.
 I noticed there's no need to fit the power law because \(A\) can be
 uniquely determined from the normalization condition:
 
+\begin{align*}
+  \sum_{n=1}^{\infty}P(n) &= 1\\
+                  &= \sum_{n=1}^{\infty} A n^{-3/2}\\
+                  &= A \sum_{n=1}^{\infty} n^{-3/2}\\
+                  &= A \zeta(3/2) = 1\\
+  \rightarrow A &= \frac{1}{\zeta(3/2)}
+\end{align*}
+
 Where \(\zeta\) is Reimann's zeta function.
 
 You can see the result of \(1,000,000\) simulations and the exact solution below:
@@ -60,7 +68,7 @@ You can see the result of \(1,000,000\) simulations and the exact solution below
 \end{center}
 \#+end\textsubscript{center}
 \section{Replicating The First Two Graphs}
-\label{sec:orgead4bf7}
+\label{sec:orga484cb0}
 
 The first graph is similar to the previous one but also includes the subcritical (\(R<1\)) and supercritical (\(R>1\)) cases:
 \#+begin\textsubscript{center}

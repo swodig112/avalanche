@@ -49,7 +49,7 @@ apply in a finite-size system.
 Our stochastic model of the network is as follows where $Q$ denotes
 quiescent (off) and $A$ active (on):
 
-#+begin_export latex
+#+begin_export latex 
 \begin{align}
   P(Q\rightarrow A) dt &= f(s_i(t))\dd t,\\
   P(A\rightarrow Q) dt &= \alpha \dd t.
@@ -66,7 +66,7 @@ Note how the system size $N$ can affect the dynamics of the
 network. As I've demonstrated in previous reports, the ratio
 $R=\frac{w}{\alpha}$ tells us what the phase of the network is:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   \begin{cases}
     R < 1 & \text{Subcritical}\\
@@ -81,7 +81,7 @@ $R=\frac{w}{\alpha}$ tells us what the phase of the network is:
 It's important to determine what we exactly mean by the avalanche
 size:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{center}
   \fbox{Size of an Avalanche: The number of times nodes go from state Q to A}
 \end{center}
@@ -121,7 +121,7 @@ we toss to see wether the next event is a turn-on or a turn-off.
 
 Assuming there are currently $A$ active nodes, $q_i$ denotes the
 probability of the next event being a turn-off:
-#+begin_export latex
+#+begin_export latex 
 \begin{align}
   q_i &= \frac{\alpha N}{w(N-i)+\alpha N}= \frac{N}{R(N-i)+N}\\
   1-q_i &= \frac{w(N-i)}{w(N-i)+\alpha N} = \frac{R(N-i)}{R(N-i)+N}
@@ -145,7 +145,7 @@ set the second element to one and the rest to zero. By building a
 tridiagonal matrix we can see how the probability distribution evolves
 after every event (in every layer):
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   \mathbf{A} = 
   \begin{pmatrix}
@@ -170,7 +170,7 @@ died out won't come back to life. Let $\mathbf{e_i}$ be a vector of
 size $N+1$ filled with zeros except at $i$ then the probability of the
 avalanche to have died at step $l$ becomes:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   P_\text{death}(l)=\mathbf{e_1^\top} \mathbf{A}^l e_2
 \end{gather}
@@ -179,7 +179,7 @@ avalanche to have died at step $l$ becomes:
 But this isn't what we're looking for, we want the probability of an
 avalanche of size $k$ to have happened. We can get that by:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   P(k) = q_1 \mathbf{e_2^\top} \mathbf{A}^{2(k-1)} \mathbf{e_2}
 \end{gather}
@@ -193,7 +193,7 @@ In the end of this section, I have to mention I think the
 representation of the matrix $\mathbf{A}$ in the original paper where
 the matrix is represented as:
 
-#+begin_center
+#+begin_export latex 
 \begin{gather}
 \mathbf{A} = 
 \begin{pmatrix}
@@ -206,7 +206,7 @@ the matrix is represented as:
        &        &        &        &        & b_N    & 0
 \end{pmatrix}
 \end{gather}
-#+end_center
+#+end_export latex 
 
 is improper because it doesn't explicitly state what index $c_i$ ends
 at or what index $b_i$ starts from. Also by not dedicating an extra

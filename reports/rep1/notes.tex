@@ -1,4 +1,4 @@
-% Created 2026-12-13 Sun 10:45
+% Created 2026-12-22 Tue 23:20
 % Intended LaTeX compiler: pdflatex
 \documentclass[11pt]{article}
 
@@ -28,10 +28,19 @@
 
 \maketitle
 \section{Modeling of Spin Systems Using Networks}
-\label{sec:org695e1c2}
+\label{sec:orgf0b00b7}
 Assuming a Hamiltonian:
+$$
+\mathcal{H} = \sum_{i,j} J_{ij} \sigma_i \sigma_j - \mu \sum_{i} h_i \sigma_i
+$$
 Which represents the Ising Spin Model, We can model this system using
 a network where each particle is a node:
+\begin{align*}
+f_{act}  (x) &= x &\text{Unity Activation}\\
+w_{ij} &= J_{ij}  &\text{Weight represents the interaction}\\
+h_i' &= -\mu h_i &\text{Threshold is the external input (Usually $h_i=h$)}
+\end{align*}
+
 This model allows us to predict the statistical properties of the
 system and analyze its criticality. Predicting the Curie temperature
 \(T_c\) would be a good example.
@@ -40,55 +49,178 @@ Though it is to say that in this paper the network was simplified so
 more work will have to be done to simulate spin systems using this
 method. However I think such projects have already been done.
 \section{Simulation of the Dynamics of the System in the Paper}
-\label{sec:org491344b}
+\label{sec:org94afbf3}
 In the file \texttt{avalanche.py} I have simulated the purely
 excitory system numerically. To simulate a network, it assumes an initial condition (In this case A=1) and calculates the probability of transitions in each timestep. By using those probabilities it evolves the system and counts the number of activations (Q \(\rightarrow\) A). You can see the results alongside a fitted power law below:
+
+\begin{center}
+  \includegraphics[width=\textwidth]{fig3.png}
+\end{center}
 \section{System Size Expansion}
-\label{sec:orgbd936c9}
+\label{sec:org28758e7}
 This is a quick summary of what I understood:
+
+\begin{align*}
+\frac{d P_n(t)}{d t}= & \alpha(n+1) P_{n+1}(t) \\
+& -\alpha n P_n(t) \\
+& +f\left(\frac{w(n-1)}{N}+h\right)(N-(n-1)) P_{n-1}(t) \\
+& -f\left(\frac{w n}{N}+h\right)(N-n) P_n(t) .
+\end{align*}
 
 Assuming a stable solution \(N\mu\) and a stochastic fluctuation
 \(N^{1/2} \xi\):
+\begin{align*}
+\avg{A(t)} &= N\mu (t) + N^{1/2} \xi(t) \\
+&= \sum_{n} n P_n(t) \\
+\frac{d^{} \avg{A(t)}}{d t^{}} &= \sum_{n} n \frac{d^{} P_{n}}{d t^{}}
+\end{align*}
+
 Collecting the terms in \(\alpha\) and noticing we're summing over a
 dummy index (Also \(P_{N+1}=0\)):
+\begin{align*}
+\sum_{n} n\left [ \alpha(n+1) P_{n+1}(t) -\alpha n P_n(t) \right ] &=
+\sum_{n} n\left [ \alpha(n+1) P_{n}(t) -\alpha n P_n(t) \right ] \\
+&= -\alpha \sum_{n} n P_n(t)\\
+&=-\alpha \avg{A(t)}
+\end{align*}
+
 Now we consider the terms involving the activation function \(f\). Using the notation \(\hat{f} = f(w\mu +h)\) and noticing (again) the dummy indices:
+\begin{align*}
+\sum_n f(w n / N + h) (N - n) P_n(t) = \sum_n \hat{f} (N - n) P_n(t)
+\end{align*}
+
 Putting the results together:
 
+\begin{align*}
+  \frac{d^{} \avg{A}}{d t^{}} &= %N\frac{d^{} \mu}{d t^{}} \\
+  -\alpha \avg{A(t)} +  \sum_n \hat{f} (N - n) P_n(t)
+\end{align*}
+Assuming most of the contribution is when $n=A=N\mu$:
+\begin{align*}
+  &= -\alpha \avg{A(t)} + (N - A) \hat{f} P_A(t)\\
+  N \frac{d^{} \mu}{d t^{}} &= -\alpha N \mu + (N - N\mu) f(w\mu + h)\\
+ \frac{d^{} \mu}{d t^{}} &= -\alpha \mu + (1 - \mu) \hat{f}
+\end{align*}
 This concludes the proof for Eq. 10. Note that the thermodynamic limit is strongly considered here.
 
 Let's try to prove Eq. 11:
+\begin{align*}
+  n(t) &= N\mu (t) + \sqrt{N} \xi (t),\\
+  \frac{d^{} n}{d t^{}} &= -\alpha n + (N - n) f(\frac{nw}{N}+h),
+\end{align*}
+
 Next we insert our expression for \(n\) into its derivative:
+
+\begin{align*}
+  \frac{d^{} n}{d t^{}} &= -\alpha N \mu - \alpha \sqrt{N}\xi
+                          +(N-N \mu -\sqrt{N} \xi)
+                          f(w\mu+h+N^{-1/2}w\xi) \\
+  &= -\alpha N \mu - \alpha \sqrt{N}\xi
+    +(N-N \mu -\sqrt{N} \xi)
+    (\hat{f}+N^{-1/2}w\xi\hat{f}')) \\
+  &= (-\alpha N \mu + (N-N\mu) \hat{f}) - \xi \sqrt{N}(\alpha + (1 - \mu)w\hat{f}' + \hat{f}) +O(\xi^2)\\
+  &= N \frac{d^{} \mu}{d t^{}} +\sqrt{N} \frac{d \xi}{d t}
+\end{align*}
 
 By simplifying equations from both sides:
 
+$$
+\frac{d^{} \xi}{d t^{}}=- (\alpha+\hat{f}-w\hat{f}'(1-\mu))\xi
+$$
+
 Note that we assumed the thermodynamic limit to find the time
 derivative of \(\mu\) so:
+$$
+\frac{d^{} \avg{\xi}}{d t^{}}=- (\alpha+\hat{f}-w\hat{f}'(1-\mu))\avg{\xi}
+$$
+
+
 I won't prove Eq. 12 here because I won't use it later in this report.
 \section{Critical Slowing Down}
-\label{sec:org3220716}
+\label{sec:orgc8595ff}
 Assume the identity function and rewrite the evolution of \(\mu\):
+
+\begin{align*}
+  \frac{d^{} \mu}{d t^{}} &= \mu((w-\alpha)-w\mu) = \mu(A-B\mu)\\
+  \rightarrow \frac{d^{} \mu}{\mu(A-B\mu)^{}} &= dt = d\mu\left[\frac{1}{A\mu}+\frac{B/A}{A-B\mu}\right]\\
+  t+C &= \frac{1}{A}\ln{\mu} + \frac{B}{A}\frac{-1}{B}\ln{A-B\mu}\\
+  Ce^{At} &= \frac{\mu}{A-B\mu}\\
+  \mu&=ACe^{At}-BCe^{At}\mu\\
+  \mu&=\frac{AC}{e^{-At}+BC}
+\end{align*}
 
 This shows an exponential return to the steady state assuming \(w\ne\alpha\). Now let's analyze the critical point \(w=\alpha\):
 
+\begin{align*}
+  \frac{d^{} \mu}{d t^{}}&=\mu((w-\alpha)-w\mu)\\
+  &=-w\mu^2
+\end{align*}
+
 Seperation of variables:
+
+\begin{gather*}
+  \frac{d\mu}{\mu^2}=-wdt\\
+  \frac{-1}{\mu}=-wt+C\\
+  \mu=\frac{1}{wt+C}
+\end{gather*}
 
 As you can see in criticality the system follows a power law to return
 to the steady state. This is an important characteristic of critical
 systems.
 \section{Divergence of Susceptibility}
-\label{sec:org2cd71d5}
+\label{sec:org81a06ea}
 
 The author doesn't directly discuss susceptibility but I'd like to use its definition from electromagnetism and relate it to the spin system and use the analogy to define susceptibility for this network:
 
+$$
+\vec{M} = \chi \vec{H} \rightarrow
+\chi_{ij} = \frac{\partial^{} M_i}{\partial H_j^{}}
+$$
+
+Since only one dimension matters to us:
+$$
+\chi=\frac{\partial^{} M}{\partial H^{}}
+$$
+
 In our case of spin systems we can express the total magnetization of the system using a sum over spins:
+$$
+\chi = \frac{\partial^{} M}{\partial H^{}}=N \frac{\partial^{} \avg{\mu_m}}{\partial H^{}} = N \frac{\partial^{} \avg{s}}{\partial H^{}}=\frac{\partial^{} }{\partial H^{}}(\frac{1}{N}\sum_is_i)
+$$
+
 Using the analogy we made of the network and a spin system we can define susceptibility:
+$$
+\chi := \frac{\partial^{} \mu}{\partial h^{}}
+$$
+
 We again assume identity activation:
 $$  \frac{d^{} \mu}{d t^{}} = -\alpha \mu + (1 - \mu) f(w\mu+h)=0$$
 
 since we want to study its behaviour in the critical point of the system we assume the time derivative equals zero and calculate its implicit differentiation with regards to \(h\):
+\begin{align*}
+  0=-\alpha \frac{\partial^{} \mu}{\partial h^{}} - \frac{\partial^{} \mu}{\partial h^{}}(w\mu+h) + (1-\mu) (w \frac{\partial^{} \mu}{\partial h^{}} + 1)
+\end{align*}
+
 Solving for \(\frac{\partial^{} \mu}{\partial h^{}}\):
+\begin{align*}
+  \frac{\partial^{} \mu}{\partial h^{}}&=\frac{(1-\mu)}{-g'(\mu)}\\
+  g(\mu) &= -\alpha \mu +(1-\mu)f(w\mu+h)
+\end{align*}
+
 Note that:
+$$
+\frac{\partial^{} \avg{\xi}}{\partial t^{}} = g'(\mu)\avg{\xi}
+$$
+
 As we're analyzing the system in the steady state \(\mu=0\):
+\begin{align*}
+  g'(\mu=0) &= wf'(0) - \alpha\\
+  \chi &= \frac{1}{\alpha - wf'(0)}
+\end{align*}
+
 Since we're assuming identity activation:
+$$
+\chi = \frac{1}{\alpha-w}
+$$
+
 It should be obvious that as \(w\) approaches \(\alpha\) the susceptibility diverges
 \end{document}

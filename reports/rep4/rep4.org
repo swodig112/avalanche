@@ -39,7 +39,7 @@ roll our dice to construct the network.
 Since the probability of each edge's existance is constant, the
 expected degree is:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   \avg{k} = p(N-1) \approx pN \quad \text{for large $N$}
 \end{gather}
@@ -48,7 +48,7 @@ expected degree is:
 And the probability distribution of degrees follows a binomial
 distribution:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   P(k) = \begin{pmatrix}
     N-1\\
@@ -66,7 +66,7 @@ This network is defined using the algorithm used to generate it:
    fully connected
 2. One node is added and each edge which could be
    connected to it exists with prbability:
-   #+begin_export latex
+   #+begin_export latex 
    \begin{gather}
      p_i = \frac{k_i}{\sum_j k_j}
    \end{gather}
@@ -89,7 +89,7 @@ find the analytical expression for the measured samples.
 
 Assume a series of experiments (direct samples) denoted by $X_i$. The
 likelihood function is defined:
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   L(\boldsymbol{X}) = \prod_{i}P(X_i)
 \end{gather}
@@ -98,7 +98,7 @@ likelihood function is defined:
 Which is maximized if the function $P$ is the right probability
 distribution for our samples. So we can have a generic distribution
 which depends on multiple variables $\boldsymbol{\theta}$:
-#+begin_export latex
+#+begin_export latex 
 \begin{gather}
   L(\boldsymbol{X},\boldsymbol{\theta}) =  \prod_{i}P(X_i,\boldsymbol{\theta})
 \end{gather}
@@ -114,7 +114,7 @@ we can make good guesses :P
 Note that if we work with $L$ directly we'll have numerical problems
 because the product of probabilities will be much smaller than the
 available precision so we'll work with its logarithm:
-#+begin_export latex
+#+begin_export latex 
 \begin{align}
   L(\boldsymbol{X},\boldsymbol{\theta}) &=  \prod_{i}P(X_i,\boldsymbol{\theta}),\\
   \ln L(\boldsymbol{X},\boldsymbol{\theta}) &= \ln  \prod_{i}P(X_i,\boldsymbol{\theta})\\

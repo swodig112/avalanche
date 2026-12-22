@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 22:07
+% Created 2026-12-22 Tue 23:18
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -32,9 +32,9 @@
 
 \maketitle
 \section{Types of Networks}
-\label{sec:org67ea5c4}
+\label{sec:orgc1511aa}
 \subsection{Erdos-Reyni Networks}
-\label{sec:org200c0f3}
+\label{sec:org70711bc}
 There are two variants of this network but I only use one of
 them. This network is defined by the possiblity of each edge to
 exist. We assume a constant probability \(p\) for each edge to exist and
@@ -43,12 +43,23 @@ roll our dice to construct the network.
 Since the probability of each edge's existance is constant, the
 expected degree is:
 
+\begin{gather}
+  \avg{k} = p(N-1) \approx pN \quad \text{for large $N$}
+\end{gather}
+
 And the probability distribution of degrees follows a binomial
 distribution:
 
+\begin{gather}
+  P(k) = \begin{pmatrix}
+    N-1\\
+    k
+  \end{pmatrix} p^k (1-p)^{N-1-k}
+\end{gather}
+
 Which due to its dependence on the system's size \(N\) isn't scale-free.
 \subsection{Barbasi-Albert Networks}
-\label{sec:org77a90bf}
+\label{sec:org81764fe}
 This network is defined using the algorithm used to generate it:
 
 \begin{enumerate}
@@ -66,7 +77,7 @@ This gives us a scale-free network but not the most generic one. It
 assumes certain properties about the network. I plan to use another
 algorithm in the future to get more general results.
 \section{Determining Distributions From Samples}
-\label{sec:org1f42ea5}
+\label{sec:org27327cc}
 Currently I've implemented functions for directly picking a sample
 avalanche size. By picking a big number of samples and drawing the
 histogram I can observe what the probability distribution looks like
@@ -78,9 +89,17 @@ find the analytical expression for the measured samples.
 
 Assume a series of experiments (direct samples) denoted by \(X_i\). The
 likelihood function is defined:
+\begin{gather}
+  L(\boldsymbol{X}) = \prod_{i}P(X_i)
+\end{gather}
+
 Which is maximized if the function \(P\) is the right probability
 distribution for our samples. So we can have a generic distribution
 which depends on multiple variables \(\boldsymbol{\theta}\):
+\begin{gather}
+  L(\boldsymbol{X},\boldsymbol{\theta}) =  \prod_{i}P(X_i,\boldsymbol{\theta})
+\end{gather}
+
 And I can using optimization techniques to find the right
 \(\boldsymbol{\theta}\) which uniquely determines the correct
 distribution. Note that despite being able to compare multiple
@@ -91,8 +110,13 @@ we can make good guesses :P
 Note that if we work with \(L\) directly we'll have numerical problems
 because the product of probabilities will be much smaller than the
 available precision so we'll work with its logarithm:
+\begin{align}
+  L(\boldsymbol{X},\boldsymbol{\theta}) &=  \prod_{i}P(X_i,\boldsymbol{\theta}),\\
+  \ln L(\boldsymbol{X},\boldsymbol{\theta}) &= \ln  \prod_{i}P(X_i,\boldsymbol{\theta})\\
+    &= \sum_i \ln P(X_i,\boldsymbol{\theta})
+\end{align}
 \section{Results and Future Work}
-\label{sec:org9dfbbe6}
+\label{sec:org48243bc}
 So far I've run three simulations. The resulting graphs and their descriptions are below:
 \#+begin\textsubscript{center}
 \begin{center}

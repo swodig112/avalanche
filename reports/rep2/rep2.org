@@ -36,7 +36,7 @@ simulation results. There were two problems with it:
 I noticed there's no need to fit the power law because $A$ can be
 uniquely determined from the normalization condition:
 
-#+begin_export latex
+#+begin_export latex 
 \begin{align*}
   \sum_{n=1}^{\infty}P(n) &= 1\\
                   &= \sum_{n=1}^{\infty} A n^{-3/2}\\
