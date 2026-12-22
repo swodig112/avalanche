@@ -1,6 +1,9 @@
-% Created 2026-07-18 Sat 13:18
+% Created 2026-12-22 Tue 16:45
 % Intended LaTeX compiler: xelatex
-\documentclass{article}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{fontspec}
 \usepackage{graphicx}
 \usepackage{longtable}
 \usepackage{wrapfig}
@@ -11,7 +14,7 @@
 \newcommand{\avg}[1]{\langle #1 \rangle}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage[thinc]{physics}
+\usepackage{physics}
 \usepackage{geometry}
 \geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 \author{Soroush Seirani G.}
@@ -22,19 +25,19 @@
  pdftitle={Avalanche's Progress Report},
  pdfkeywords={},
  pdfsubject={},
- pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdfcreator={},
  pdflang={English}}
 \begin{document}
 
 \maketitle
 \section{Objectives}
-\label{sec:orgad89c65}
+\label{sec:org4f6b30a}
 \begin{itemize}
 \item Fixing previous mistakes
 \item Replicate two graphs from the paper
 \end{itemize}
 \section{Fixing Previous mistakes}
-\label{sec:org6fac458}
+\label{sec:org38aba5c}
 In the previous report, I had included a faulty graph of the
 simulation results. There were two problems with it:
 \begin{enumerate}
@@ -48,36 +51,27 @@ absent mindedly fitted \(A x^{3/2} + B\). That's fixed now as well.
 I noticed there's no need to fit the power law because \(A\) can be
 uniquely determined from the normalization condition:
 
-\begin{align*}
-  \sum_{n=1}^{\infty}P(n) &= 1\\
-                  &= \sum_{n=1}^{\infty} A n^{-3/2}\\
-                  &= A \sum_{n=1}^{\infty} n^{-3/2}\\
-                  &= A \zeta(3/2) = 1\\
-  \rightarrow A &= \frac{1}{\zeta(3/2)}
-\end{align*}
-
 Where \(\zeta\) is Reimann's zeta function.
 
 You can see the result of \(1,000,000\) simulations and the exact solution below:
-\begin{center}
+\#+begin\textsubscript{center}
 \begin{center}
 \includegraphics[width=.9\linewidth]{fig1.png}
 \end{center}
-\end{center}
+\#+end\textsubscript{center}
 \section{Replicating The First Two Graphs}
-\label{sec:org5945e05}
+\label{sec:orgead4bf7}
 
 The first graph is similar to the previous one but also includes the subcritical (\(R<1\)) and supercritical (\(R>1\)) cases:
-\begin{center}
+\#+begin\textsubscript{center}
 \begin{center}
 \includegraphics[width=.9\linewidth]{fig2.png}
 \end{center}
-\end{center}
-
+\#+end\textsubscript{center}
 The next graph is simply a time evolution of a system of neurons where you can see the number of active neurons at any point in time and observe the stabilizing of the system:
-\begin{center}
+\#+begin\textsubscript{center}
 \begin{center}
 \includegraphics[width=.9\linewidth]{fig3.png}
 \end{center}
-\end{center}
+\#+end\textsubscript{center}
 \end{document}
