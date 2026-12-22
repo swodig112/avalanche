@@ -1,0 +1,94 @@
+% Created 2026-12-13 Sun 10:45
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\newcommand{\avg}[1]{\langle #1 \rangle}
+\author{Soroush Seirani G.}
+\date{\today}
+\title{Progress Report}
+\hypersetup{
+ pdfauthor={Soroush Seirani G.},
+ pdftitle={Progress Report},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={},
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\section{Modeling of Spin Systems Using Networks}
+\label{sec:org695e1c2}
+Assuming a Hamiltonian:
+Which represents the Ising Spin Model, We can model this system using
+a network where each particle is a node:
+This model allows us to predict the statistical properties of the
+system and analyze its criticality. Predicting the Curie temperature
+\(T_c\) would be a good example.
+
+Though it is to say that in this paper the network was simplified so
+more work will have to be done to simulate spin systems using this
+method. However I think such projects have already been done.
+\section{Simulation of the Dynamics of the System in the Paper}
+\label{sec:org491344b}
+In the file \texttt{avalanche.py} I have simulated the purely
+excitory system numerically. To simulate a network, it assumes an initial condition (In this case A=1) and calculates the probability of transitions in each timestep. By using those probabilities it evolves the system and counts the number of activations (Q \(\rightarrow\) A). You can see the results alongside a fitted power law below:
+\section{System Size Expansion}
+\label{sec:orgbd936c9}
+This is a quick summary of what I understood:
+
+Assuming a stable solution \(N\mu\) and a stochastic fluctuation
+\(N^{1/2} \xi\):
+Collecting the terms in \(\alpha\) and noticing we're summing over a
+dummy index (Also \(P_{N+1}=0\)):
+Now we consider the terms involving the activation function \(f\). Using the notation \(\hat{f} = f(w\mu +h)\) and noticing (again) the dummy indices:
+Putting the results together:
+
+This concludes the proof for Eq. 10. Note that the thermodynamic limit is strongly considered here.
+
+Let's try to prove Eq. 11:
+Next we insert our expression for \(n\) into its derivative:
+
+By simplifying equations from both sides:
+
+Note that we assumed the thermodynamic limit to find the time
+derivative of \(\mu\) so:
+I won't prove Eq. 12 here because I won't use it later in this report.
+\section{Critical Slowing Down}
+\label{sec:org3220716}
+Assume the identity function and rewrite the evolution of \(\mu\):
+
+This shows an exponential return to the steady state assuming \(w\ne\alpha\). Now let's analyze the critical point \(w=\alpha\):
+
+Seperation of variables:
+
+As you can see in criticality the system follows a power law to return
+to the steady state. This is an important characteristic of critical
+systems.
+\section{Divergence of Susceptibility}
+\label{sec:org2cd71d5}
+
+The author doesn't directly discuss susceptibility but I'd like to use its definition from electromagnetism and relate it to the spin system and use the analogy to define susceptibility for this network:
+
+In our case of spin systems we can express the total magnetization of the system using a sum over spins:
+Using the analogy we made of the network and a spin system we can define susceptibility:
+We again assume identity activation:
+$$  \frac{d^{} \mu}{d t^{}} = -\alpha \mu + (1 - \mu) f(w\mu+h)=0$$
+
+since we want to study its behaviour in the critical point of the system we assume the time derivative equals zero and calculate its implicit differentiation with regards to \(h\):
+Solving for \(\frac{\partial^{} \mu}{\partial h^{}}\):
+Note that:
+As we're analyzing the system in the steady state \(\mu=0\):
+Since we're assuming identity activation:
+It should be obvious that as \(w\) approaches \(\alpha\) the susceptibility diverges
+\end{document}
