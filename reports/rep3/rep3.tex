@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 22:07
+% Created 2026-12-22 Tue 22:11
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -32,7 +32,7 @@
 
 \maketitle
 \section{Objectives}
-\label{sec:org6fdd7fc}
+\label{sec:orgc86e2bd}
 \begin{itemize}
 \item What is the problem?
 \item What is our goal?
@@ -43,7 +43,7 @@
 \end{itemize}
 \end{itemize}
 \section{Introduction}
-\label{sec:orgeb3f7a3}
+\label{sec:orgdf832f6}
 
 The aim of this study is to find the defining characteristics of
 critical networks. By sampling and calculating the exact distribution
@@ -51,7 +51,7 @@ of avalanche sizes we look for the power law often associated with
 such distributions. As we have seen the power law doesn't necessarily
 apply in a finite-size system.
 \section{The Stochastic Model}
-\label{sec:org048b62f}
+\label{sec:orge663c15}
 
 Our stochastic model of the network is as follows where \(Q\) denotes
 quiescent (off) and \(A\) active (on):
@@ -60,7 +60,7 @@ Note how the system size \(N\) can affect the dynamics of the
 network. As I've demonstrated in previous reports, the ratio
 \(R=\frac{w}{\alpha}\) tells us what the phase of the network is:
 \subsection{Definition of Avalanche Size}
-\label{sec:org720200f}
+\label{sec:orgf690ca7}
 
 It's important to determine what we exactly mean by the avalanche
 size:
@@ -69,16 +69,16 @@ By this definition it should be obvious that it doesn't matter whether
 one single node keeps turning off and on for a 100 times or 100 nodes
 turn on together.
 \subsection{Evaluation of the Distribution}
-\label{sec:orgdbd43c9}
+\label{sec:org4fb7d75}
 
 In the rest of the report I'll briefly explain the three methods I
 used to obtain the distribution, two of which were numerical and one
 was analytical and exact.
 \section{Numerical Sampling}
-\label{sec:org2fa6802}
+\label{sec:org68d9f36}
 
 \subsection{Time Evolution}
-\label{sec:org7c16ba4}
+\label{sec:org3cc6b22}
 
 This is the most simple and naive direct sampling method. We allocate
 an array of size \(N\) and turn on one node. Next we calculate the
@@ -91,7 +91,7 @@ This method, despite being very simple, is computationally expensive
 because in many timesteps nothing actually happens. The next method is
 vastly more efficient by being entirely atemporal.
 \subsection{The Gillespie Algorithm}
-\label{sec:orgfe26eb5}
+\label{sec:orgf4509f4}
 
 In our stochastic model, the weights are all equal \(w_{ij}=w\) so the
 probability of a node to flip only depends on its current state. We
@@ -109,7 +109,7 @@ red numbers denotes the number of active nodes:
 \includegraphics[width=.9\linewidth]{fig1.png}
 \end{center}
 \section{Exact Solution}
-\label{sec:org97aae78}
+\label{sec:orgdb4ae23}
 
 By building on the probability tree we can exactly calculate the
 probability of an avalanche of a specific size. Assume we have a
@@ -141,6 +141,7 @@ representation of the matrix \(\mathbf{A}\) in the original paper where
 the matrix is represented as:
 
 \#+begin\textsubscript{center}
+\begin{gather}
 \mathbf{A} = 
 \begin{pmatrix}
 0      & c_1    &        &        &        &        &        \\
@@ -151,6 +152,7 @@ the matrix is represented as:
        &        &        &        & \ddots & \ddots & \ddots \\
        &        &        &        &        & b_N    & 0
 \end{pmatrix}
+\end{gather}
 \#+end\textsubscript{center}
 
 is improper because it doesn't explicitly state what index \(c_i\) ends
@@ -159,14 +161,14 @@ column to the matrix to represent the dead state, the sum of
 probabilities doesn't equal \(1\). These are the reasons I find this
 notation ambiguous and confusing.
 \section{Programming Aspects}
-\label{sec:orgfe88c0e}
+\label{sec:orgab61e3e}
 
 \subsection{Migration to Julia}
-\label{sec:orgeddaa90}
+\label{sec:org3a6e4ec}
 I moved the codebase from Python to Julia for performance which is
 available in \href{https://git.swodig.ir/swodig/avalanche}{this repository}\footnote{: \url{https://git.swodig.ir/swodig/avalanche}} along with the source of all of the reports.
 \subsection{Parallelism}
-\label{sec:org071d18f}
+\label{sec:org3882cb2}
 I made use of parallelism to speed up direct sampling. Since my CPU
 has 20 logical cores I managed to speed up the simulation by 20 times.
 \end{document}

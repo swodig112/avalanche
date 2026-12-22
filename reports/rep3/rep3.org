@@ -194,6 +194,7 @@ representation of the matrix $\mathbf{A}$ in the original paper where
 the matrix is represented as:
 
 #+begin_center
+\begin{gather}
 \mathbf{A} = 
 \begin{pmatrix}
 0      & c_1    &        &        &        &        &        \\
@@ -204,6 +205,7 @@ the matrix is represented as:
        &        &        &        & \ddots & \ddots & \ddots \\
        &        &        &        &        & b_N    & 0
 \end{pmatrix}
+\end{gather}
 #+end_center
 
 is improper because it doesn't explicitly state what index $c_i$ ends
