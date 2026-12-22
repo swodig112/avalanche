@@ -12,12 +12,12 @@
 #+latex_header: \geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 #+latex_header: \usepackage{xcolor}
 #+latex_header: \usepackage[unicode]{hyperref}
-#+latex_header: \hypersetup{
-#+latex_header:   colorlinks=true,
-#+latex_header:   linkcolor=blue,
-#+latex_header:   citecolor=blue,
-#+latex_header:   urlcolor=blue
-#+latex_header: }
+# #+latex_header: \hypersetup{
+# #+latex_header:   colorlinks=true,
+# #+latex_header:   linkcolor=blue,
+# #+latex_header:   citecolor=blue,
+# #+latex_header:   urlcolor=blue
+# #+latex_header: }
 #+latex_header: \urlstyle{same} % keep URL font same as main text
 #+latex_header_extra:
 #+description:

@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 21:58
+% Created 2026-12-22 Tue 22:01
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -19,12 +19,6 @@
 \geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 \usepackage{xcolor}
 \usepackage[unicode]{hyperref}
-\hypersetup{
-colorlinks=true,
-linkcolor=blue,
-citecolor=blue,
-urlcolor=blue
-}
 \urlstyle{same} % keep URL font same as main text
 \author{Soroush Seirani G.}
 \date{\today}
@@ -40,7 +34,7 @@ urlcolor=blue
 
 \maketitle
 \section{Objectives}
-\label{sec:orgb377518}
+\label{sec:orge6d20d9}
 \begin{itemize}
 \item What is the problem?
 \item What is our goal?
@@ -51,7 +45,7 @@ urlcolor=blue
 \end{itemize}
 \end{itemize}
 \section{Introduction}
-\label{sec:org4c6e13a}
+\label{sec:org68b3577}
 
 The aim of this study is to find the defining characteristics of
 critical networks. By sampling and calculating the exact distribution
@@ -59,7 +53,7 @@ of avalanche sizes we look for the power law often associated with
 such distributions. As we have seen the power law doesn't necessarily
 apply in a finite-size system.
 \section{The Stochastic Model}
-\label{sec:org0d71f82}
+\label{sec:org64d771c}
 
 Our stochastic model of the network is as follows where \(Q\) denotes
 quiescent (off) and \(A\) active (on):
@@ -68,7 +62,7 @@ Note how the system size \(N\) can affect the dynamics of the
 network. As I've demonstrated in previous reports, the ratio
 \(R=\frac{w}{\alpha}\) tells us what the phase of the network is:
 \subsection{Definition of Avalanche Size}
-\label{sec:orgf301cd5}
+\label{sec:org2e61b2a}
 
 It's important to determine what we exactly mean by the avalanche
 size:
@@ -77,16 +71,16 @@ By this definition it should be obvious that it doesn't matter whether
 one single node keeps turning off and on for a 100 times or 100 nodes
 turn on together.
 \subsection{Evaluation of the Distribution}
-\label{sec:org8247173}
+\label{sec:org80ddbea}
 
 In the rest of the report I'll briefly explain the three methods I
 used to obtain the distribution, two of which were numerical and one
 was analytical and exact.
 \section{Numerical Sampling}
-\label{sec:orgf285e6c}
+\label{sec:org70b7354}
 
 \subsection{Time Evolution}
-\label{sec:org4a0715d}
+\label{sec:orga66456b}
 
 This is the most simple and naive direct sampling method. We allocate
 an array of size \(N\) and turn on one node. Next we calculate the
@@ -99,7 +93,7 @@ This method, despite being very simple, is computationally expensive
 because in many timesteps nothing actually happens. The next method is
 vastly more efficient by being entirely atemporal.
 \subsection{The Gillespie Algorithm}
-\label{sec:orge4f1999}
+\label{sec:org9ddeea4}
 
 In our stochastic model, the weights are all equal \(w_{ij}=w\) so the
 probability of a node to flip only depends on its current state. We
@@ -117,7 +111,7 @@ red numbers denotes the number of active nodes:
 \includegraphics[width=.9\linewidth]{fig1.png}
 \end{center}
 \section{Exact Solution}
-\label{sec:org6d793fb}
+\label{sec:org2ed27a1}
 
 By building on the probability tree we can exactly calculate the
 probability of an avalanche of a specific size. Assume we have a
@@ -167,14 +161,14 @@ column to the matrix to represent the dead state, the sum of
 probabilities doesn't equal \(1\). These are the reasons I find this
 notation ambiguous and confusing.
 \section{Programming Aspects}
-\label{sec:orgee5f04d}
+\label{sec:orge5d3945}
 
 \subsection{Migration to Julia}
-\label{sec:org3ec6414}
+\label{sec:org3615c6d}
 I moved the codebase from Python to Julia for performance which is
 available in \href{https://git.swodig.ir/swodig/avalanche}{this repository}\footnote{: \url{https://git.swodig.ir/swodig/avalanche}} along with the source of all of the reports.
 \subsection{Parallelism}
-\label{sec:org35e0458}
+\label{sec:org11983ec}
 I made use of parallelism to speed up direct sampling. Since my CPU
 has 20 logical cores I managed to speed up the simulation by 20 times.
 \end{document}
