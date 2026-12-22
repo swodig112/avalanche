@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 22:04
+% Created 2026-12-22 Tue 22:07
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -18,7 +18,6 @@
 \usepackage{geometry}
 \geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 \usepackage{xcolor}
-\usepackage[unicode]{hyperref}
 \author{Soroush Seirani G.}
 \date{\today}
 \title{Avalanche's Progress Report 6}
@@ -33,7 +32,7 @@
 
 \maketitle
 \section{Optimization}
-\label{sec:org30567e2}
+\label{sec:org5475f11}
 I wrote an optimization backend to find for a variable parameter \(N\),
 which \(D\), \(\tau\) and \(R\) give us the least-square error for two given
 simulation results (probability distributions).
@@ -45,7 +44,7 @@ didn't get to high values of \(R\) because supercritical systems have a
 long simulation time. This made me look into a way to speed up the
 simulation.
 \section{Algorithmic Optimization of the Stochastic Simulation}
-\label{sec:org9063af0}
+\label{sec:org0dd4959}
 Since I had used up all the numerical tricks I knew of, I turned to an
 LLM to get some ideas. It told me it's common practice to model this
 avalanche as a branching process. It offered an algorithm of time

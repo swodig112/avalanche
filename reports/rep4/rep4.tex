@@ -1,4 +1,4 @@
-% Created 2026-12-22 Tue 22:04
+% Created 2026-12-22 Tue 22:07
 % Intended LaTeX compiler: xelatex
 \documentclass[11pt]{article}
 
@@ -18,7 +18,6 @@
 \usepackage{geometry}
 \geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
 \usepackage{xcolor}
-\usepackage[unicode]{hyperref}
 \author{Soroush Seirani G.}
 \date{\today}
 \title{Avalanche's Progress Report 4}
@@ -33,9 +32,9 @@
 
 \maketitle
 \section{Types of Networks}
-\label{sec:orgb436ff6}
+\label{sec:org67ea5c4}
 \subsection{Erdos-Reyni Networks}
-\label{sec:orgf53df10}
+\label{sec:org200c0f3}
 There are two variants of this network but I only use one of
 them. This network is defined by the possiblity of each edge to
 exist. We assume a constant probability \(p\) for each edge to exist and
@@ -49,7 +48,7 @@ distribution:
 
 Which due to its dependence on the system's size \(N\) isn't scale-free.
 \subsection{Barbasi-Albert Networks}
-\label{sec:orge234341}
+\label{sec:org77a90bf}
 This network is defined using the algorithm used to generate it:
 
 \begin{enumerate}
@@ -67,7 +66,7 @@ This gives us a scale-free network but not the most generic one. It
 assumes certain properties about the network. I plan to use another
 algorithm in the future to get more general results.
 \section{Determining Distributions From Samples}
-\label{sec:org0a34a9e}
+\label{sec:org1f42ea5}
 Currently I've implemented functions for directly picking a sample
 avalanche size. By picking a big number of samples and drawing the
 histogram I can observe what the probability distribution looks like
@@ -93,7 +92,7 @@ Note that if we work with \(L\) directly we'll have numerical problems
 because the product of probabilities will be much smaller than the
 available precision so we'll work with its logarithm:
 \section{Results and Future Work}
-\label{sec:orgc6cef0b}
+\label{sec:org9dfbbe6}
 So far I've run three simulations. The resulting graphs and their descriptions are below:
 \#+begin\textsubscript{center}
 \begin{center}
