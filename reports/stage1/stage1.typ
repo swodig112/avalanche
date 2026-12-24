@@ -2,11 +2,29 @@
 #import "@preview/physica:0.9.8": *
 #import "@preview/cetz:0.5.3"
 #import "@preview/beautiframe:0.4.7": *
+#let is-preview = "solarized-preview" in sys.inputs
 
+#let bg = if is-preview {
+  rgb("#002b36")
+} else {
+  white
+}
+
+#let fg = if is-preview {
+  rgb("#839496")
+} else {
+  black
+}
+
+#set page(fill: bg)
+#set text(fill: fg)
 // Theorem environment configuration
 #beautiframe-setup(
     style: "classic",
 )
+
+#set page(numbering: "1")
+
 #set document(
     title: "Avalanche Stage 1 Report",
     author: "Soroush Seirani G.",
@@ -41,8 +59,8 @@ $
 $
 
 We can generalize this to arrive at a generation-like description. We'll
-begin by defining $q_i$ as the probability of the next event being a
-recovery. Then, $p_i = 1 - q_i$ is the probability of a new
+begin by defining $p_i$ as the probability of the next event being a
+recovery. Then, $q_i = 1 - p_i$ is the probability of a new
 excitation:
 
 #align(center)[
@@ -124,7 +142,7 @@ function, we first introduce some definitions and theorems.
     Where $X_t$ is the state the system is in after $t$ steps. It's trivial to show that:
     $
         P(X_(t+1) = X_t - 1) &= N/(R(N-X_t)+N)=p_X_t\
-        P(X_(t+1) = X_t + 1) &= 1-P(X_t -> X_t - 1)=q_X_t
+        P(X_(t+1) = X_t + 1) &= 1-P(X_(t+1) = X_t - 1)=q_X_t
     $
 ]<def:markov>
 
@@ -201,13 +219,13 @@ function, we first introduce some definitions and theorems.
 ]
 
 #definition[
-    Assuming $X_i = i$, the probability that we *hit* $i-1$ after n steps is:
+    Assuming $X_0 = i$, the probability that we *hit* $i-1$ after n steps is:
     $
-        Q_i (T_(i-1)=n)
+        P_i (T_(i-1)=n)
     $
     and the PGF becomes:
     $
-        G_i (z) = sum_(n=1)^oo P_i (T_(i-1)=n)
+        G_i (z) = sum_(n=1)^oo P_i (T_(i-1)=n) z^n
     $
 ]
 
@@ -263,38 +281,185 @@ $
 
 This can't be generalized to lower states. However, there's a similar PMF which equals $P_i$ at $i=N$ and $i=N-1$.
 
-== Rest
-Let $A$ be the number of active neurons which also designates the
-current level.
+#definition[
+    We define the two-variable PGF $F_(i, j) (u,v)$ where coefficients of $u^n$ denote the probability of $T_i = n$ and $v^m$ the probability of $C_j=m$ where $C_j$ is the number of times state $j$ is reached. The initial state is $j$. Additionally, $F_(i j)^(n m)$ denotes the coefficient of $u^n v^m$.
+]
 
-The model could be described as a generation-dependent branching
-process. Let $i$ denote the number of active neurons. Every avalanche
-starts from _one_ active neuron. The chances of the next event being a
-recovery ($A arrow.r Q$) is $q_i$.
+#theorem(name: [Step Down], label: <thm:stepdown>)[
+    
+    $
+        P(C_i=m) = sum_n F_(i-1,i)^(n, m) = p_i q_i^(m-1)
+    $
+]
 
-// #import "@preview/cetz:0.5.3"
+#proof[
+    For notational convenience we define:
+    $
+        F_i (u,v) = F_(i-1, i) (u, v)
+    $
 
-// #cetz.canvas({
-//     import cetz.draw: *
-//     // circle((0, 0))
-//     content((-0.5, 0), "i = 0")
-//     content((-0.5, 1), "i = 1")
-//     content((-0.5, 2), "i = 2")
-//     content((-0.5, 3), "i = 3")
-//     line((0, 0), (10, 0))
-//     line((0, 1), (10, 1))
-//     line((0, 2), (10, 2))
-//     line((0, 3), (10, 3))
-//     set-style(mark: (end: ">"))
-//     line((1, 1), (1.5, 0))
-//     line((1, 1), (1.5, 2))
-//     line((1.5, 2), (2, 1),)
-//     line((), (2.5, 2))
-//     line((), (3, 1))
-//     line((1.5, 2), (2, 3))
-//     content((1.75, 2.5), [$quad q_i$], anchor: "west")
-// })
+    We split the problem in two cases. In the first case, the process takes one step down and reaches $i-1$:
+    $
+        u v p_i
+    $
 
+    In the second case, it goes up to $i + 1$ and comes back down (as it eventually should due to #env-ref(<thm:absorption>)). In this case, we have arrived at a previous state which allows us to write a relation for $F_i (u,v)$:
+    $
+        F_i (u,v) &= u v p_i + u v q_i G_(i+1) (u) F_i (u,v)\
+        F_i (u,v) &= (u v p_i)/(1-u v q_i G_(i+1) (u))
+    $
+
+    By expanding the denominator:
+    $
+        F_i (u,v)
+            &= (u v p_i)/(1-u v q_i G_(i+1) (u))\
+            &= u v p_i sum_k u^k v^k q_i^k G_(i+1)^k (u)\
+            &= p_i sum_k u^(k+1) v^(k+1) q_i^k G_(i+1)^k (u)
+    $
+
+    By a change of variables $m=k+1$:
+    $
+        F_i (u,v)
+            &= p_i sum_(m=1)^oo u^(m) v^(m) q_i^(m-1) G_(i+1)^(m-1) (u)
+    $
+
+    We can extract $F_(i-1,i)^(n m)$ from it:
+    $
+        F_i^(n m) = p_i q_i^(m-1) [u^(n-m)]G_(i+1)^(m-1) (u)
+    $
+
+    // Where $(G_(i+1)^(m-1) (u))_(n-m)$ is the coefficient of $u^(n-m)$ in $G_(i+1)^(m-1) (u)$.
+    Now we write the LHS of the theorem and insert the expression we've obtained:
+    $
+        sum_n F_(i-1,i)^(n, m)
+            &= sum_n p_i q_i^(m-1) [u^(n-m)]G_(i+1)^(m-1) (u)\
+            &= p_i q_i^(m-1) sum_n [u^(n-m)]G_(i+1)^(m-1) (u)\
+            &= p_i q_i^(m-1) sum_n [u^(n-m)] (sum_(r=1)^oo g_r u^r)^(m-1)\
+            &= p_i q_i^(m-1) sum_n [u^(n-m)] (sum_(k=0)^oo a_k u^k)
+    $
+
+    Where:
+    $
+        a_k = sum_(r_1+r_2+...+r_(m-1)=k) g_r_1 g_r_2 ... g_r_(m-1)
+    $
+
+    Therefore:
+    $
+        sum_k a_k
+            &= sum_k sum_(r_1+r_2+...+r_(m-1)=k) g_r_1 g_r_2 ... g_r_(m-1) \
+            // &= sum_r g_r \
+            &= G_(i+1)^(m-1)(1) \
+            &= 1
+    $
+
+    Hence:
+    $
+        sum_n F_(i-1,i)^(n, m)
+            &= p_i q_i^(m-1) sum_n [u^(n-m)] (sum_(k=0)^oo a_k u^k) \
+            &= p_i q_i^(m-1)
+    $
+    
+]
+
+== Connection to the Avalanche PGF
+
+Since our process starts at $1$ and ends at $0$, letting $S$ denote the avalanche size:
+$
+    S &= (T_0 - 1)/2,\
+    T_0 &= 2S + 1.
+$
+
+Using #env-ref(<thm:stepdown>) we trivially obtain:
+$
+    P(S=s) = p_1 sum_(m=1)^s q_1^(m-1) [u^(2s-m-1)] G_2 (u)^(m-1)
+$
+
+== Recursive Sampling of Avalanche Size
+
+We've already established $P(C_j = m) = p_j q_j^(m-1)$. Let's apply this to the first level:
+$
+    P(C_1=m) = p_1 q_1^(m-1)
+$
+
+Once the step down from the first level, the process is dead. Thus, we can claim this is exactly the number of upward transitions from level $1$.
+
+#definition[
+    Let $M_i$ denote the total number of upward transitions from level $i$ in the entire process.
+]
+
+Trivially $M_0 = 1$ (denoting the initially active neuron) and $M_1 tilde P(C_1=m) - 1$. Assuming $M_1 = m_1$, $M_2 tilde sum_(j=1)^(m_1) P(C_2 = m)$. This can be generalized:
+$
+    "if" M_i=m_i "then" M_(i+1) tilde sum_(j=1)^(m_i) P(C_(i+1)=m)
+$
+
+Or equivalently:
+$
+    M_(i+1) | M_i=m_i tilde sum_(j=1)^(m_i) P(C_(i+1)=m)
+$
+
+Since we know $M_0 = 0$ we can recursively sample the avalanche size distribution.
+
+#theorem(name: [Recursive Sampling])[
+    $
+        M_(i) | M_(i-1)=m_(i-1) tilde sum_(j=1)^(m_(i-1)) P(C_(i)=m) = "NegBin"(m_(i-1),p_(i))
+    $
+    where:
+    $
+        "NegBin"(m_(i-1),p_i) = binom(m_(i-1)+m_i-1,m_i) p_i^(m_(i-1)) q_i^(m_i).
+    $
+]
+
+#proof[
+    Starting from #env-ref(<thm:stepdown>):
+    $
+        P(C_i=m) = p_i q_i^(m-1)
+    $
+
+    We define:
+    $
+        K_i = C_i - 1
+    $
+
+    Which shows the number of upward transitions before going down to $i-1$. Note that $C_i$ counted the number of times we were in state $i$ before going to $i-1$. Its distribution is:
+    $
+        P(K_i=k) = p_i q_i^k
+    $
+
+    Now suppose $M_(i-1) = m_(i-1)$. For every upward transition to $i$ we need to draw a $K_i$ to find $M_i$:
+    $
+        M_i &= sum_(j=1)^(m_(i-1))k_(i,j)\
+        k_(i,j) & tilde K_i
+    $
+
+    Next we write its PGF and use it to find its PMF.
+
+    The PGF of each $K_(i,j)$ is:
+    $
+        G_K_(i,j) (z) = sum_(k=0)^oo p_i q_i^k z^k = p_i/(1-q_i z)
+    $
+
+    Since their sum is independent the total PGF is the product of their PGF:
+    $
+        G_K_i (z)
+            &= G_(K_(i,j))^(m_(i-1)) (z) = (p_i/(1-q_i z))^(m_(i-1)) \
+            &= p_i^(m_(i-1)) sum_(m_i=0)^oo binom(m_(i-1)+m_i -1, m_i) q_i^(m_i) z^(m_i)
+    $
+
+    Thus:
+    $
+        P(M_i = m_i | M_(i-1) = m_(m_(i-1))) = binom(m_(i-1)+m_i -1, m_i) p_i^(m_(i-1)) q_i^(m_i)
+    $
+
+    This is known as the Negative Binomial Distribution:
+    $
+        M_i | M_(i-1) = m_(i-1) tilde "NegBin"(m_(i-1),p_i)
+    $
+    
+
+    
+]
+
+This sampling method is implemented in Julia as follows:
 ```julia
 function negbin_sample_avalanche(N, R, P)
     avch = zeros(P)
@@ -314,3 +479,4 @@ function negbin_sample_avalanche(N, R, P)
     avch
 end
 ```
+
