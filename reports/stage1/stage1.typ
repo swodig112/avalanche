@@ -44,7 +44,7 @@ The model examined in this study is a purely excitatory and fully
 connected network. Each node is connected to every other node and the
 probability of it activating (A) is equal to:
 $
-    P(Q -> A) dd(t) = A w
+    P(Q -> A) dd(t) = w/N A
 $
 
 Where A denotes the number of active neurons. Correspondingly the
@@ -144,6 +144,10 @@ function, we first introduce some definitions and theorems.
         P(X_(t+1) = X_t - 1) &= N/(R(N-X_t)+N)=p_X_t\
         P(X_(t+1) = X_t + 1) &= 1-P(X_(t+1) = X_t - 1)=q_X_t
     $
+    Note that for $X_t=0$:
+    $
+        P(X_(t+1) = X_t | X_t=0) = 1
+    $
 ]<def:markov>
 
 #definition[
@@ -177,7 +181,7 @@ function, we first introduce some definitions and theorems.
     $
 ]
 #proof[
-    Starting from $i$, whether we move up or down, we have come one step closer to reaching zero. This allows us to write the recursion relation:
+    Starting from $i$, whether we move up or down, we have progressed one step. This allows us to write the recursion relation:
     $
         H_i (z) = z(p_i H_(i-1)(z) + q_i H_(i+1) (z))
     $<eq:pgfrec>
@@ -365,8 +369,8 @@ This can't be generalized to lower states. However, there's a similar PMF which 
 
 Since our process starts at $1$ and ends at $0$, letting $S$ denote the avalanche size:
 $
-    S &= (T_0 - 1)/2,\
-    T_0 &= 2S + 1.
+    S &= (T_0 + 1)/2,\
+    T_0 &= 2S - 1.
 $
 
 Using #env-ref(<thm:stepdown>) we trivially obtain:
@@ -389,19 +393,22 @@ Once the step down from the first level, the process is dead. Thus, we can claim
 
 Trivially $M_0 = 1$ (denoting the initially active neuron) and $M_1 tilde P(C_1=m) - 1$. Assuming $M_1 = m_1$, $M_2 tilde sum_(j=1)^(m_1) P(C_2 = m)$. This can be generalized:
 $
-    "if" M_i=m_i "then" M_(i+1) tilde sum_(j=1)^(m_i) P(C_(i+1)=m)
+    "if" M_i=m_i "then" M_(i+1) = sum_(j=1)^(m_i) c_(i+1,j),\
+    c_(i+1,j) ~ P(C_(i+1)=m).
 $
 
 Or equivalently:
 $
-    M_(i+1) | M_i=m_i tilde sum_(j=1)^(m_i) P(C_(i+1)=m)
+    M_(i+1) | M_i=m_i = sum_(j=1)^(m_i) c_(i+1,j), \
+    c_(i+1,j) ~ P(C_(i+1)=m).
 $
 
-Since we know $M_0 = 0$ we can recursively sample the avalanche size distribution.
+Since we know $M_0 = 1$ we can recursively sample the avalanche size distribution.
 
 #theorem(name: [Recursive Sampling])[
     $
-        M_(i) | M_(i-1)=m_(i-1) tilde sum_(j=1)^(m_(i-1)) P(C_(i)=m) = "NegBin"(m_(i-1),p_(i))
+        M_(i) | (M_(i-1)=m_(i-1)) = sum_(j=1)^(m_(i-1)) k_(i,j),\
+        k_(i,j) ~ "NegBin"(m_(i-1),p_(i)).
     $
     where:
     $
@@ -458,6 +465,11 @@ Since we know $M_0 = 0$ we can recursively sample the avalanche size distributio
 
     
 ]
+
+By sampling All $M_i$ we can obtain the avalanche size sample:
+$
+    S = sum_(i=0)^N M_i, quad M_0=1.
+$
 
 This sampling method is implemented in Julia as follows:
 ```julia
