@@ -151,8 +151,20 @@ function, we first introduce some definitions and theorems.
 ]<def:markov>
 
 #definition[
+    The branching ratio is:
     $
-        T_i := t "where" X_t = i "and" X_1,X_2,...,X_(t-1) != i
+        R = w/α
+    $
+
+    This variable controls the criticality regime of the system:
+    $
+        cases("subcritical"  quad 0<&R<1,"critical" &R=1,"supercritical" &R>1)
+    $
+]
+
+#definition[
+    $
+        T_i := t "where" X_t = i "and" X_0,X_1,X_2,...,X_(t-1) != i
     $
 ]<def:hittime>
 
@@ -391,7 +403,7 @@ Once the step down from the first level, the process is dead. Thus, we can claim
     Let $M_i$ denote the total number of upward transitions from level $i$ in the entire process.
 ]
 
-Trivially $M_0 = 1$ (denoting the initially active neuron) and $M_1 tilde P(C_1=m) - 1$. Assuming $M_1 = m_1$, $M_2 tilde sum_(j=1)^(m_1) P(C_2 = m)$. This can be generalized:
+Trivially $M_0 = 1$ (denoting the forced initial upwards transition to $1$) and $M_1 ~ P(C_1=m) - 1$. Assuming $M_1 = m_1$, $M_2 tilde sum_(j=1)^(m_1) P(C_2 = m)$. This can be generalized:
 $
     "if" M_i=m_i "then" M_(i+1) = sum_(j=1)^(m_i) c_(i+1,j),\
     c_(i+1,j) ~ P(C_(i+1)=m).
@@ -407,8 +419,7 @@ Since we know $M_0 = 1$ we can recursively sample the avalanche size distributio
 
 #theorem(name: [Recursive Sampling])[
     $
-        M_(i) | (M_(i-1)=m_(i-1)) = sum_(j=1)^(m_(i-1)) k_(i,j),\
-        k_(i,j) ~ "NegBin"(m_(i-1),p_(i)).
+        M_(i) | (M_(i-1)=m_(i-1))  ~ "NegBin"(m_(i-1),p_(i)).
     $
     where:
     $
@@ -454,7 +465,7 @@ Since we know $M_0 = 1$ we can recursively sample the avalanche size distributio
 
     Thus:
     $
-        P(M_i = m_i | M_(i-1) = m_(m_(i-1))) = binom(m_(i-1)+m_i -1, m_i) p_i^(m_(i-1)) q_i^(m_i)
+        P(M_i = m_i | M_(i-1) = m_(i-1)) = binom(m_(i-1)+m_i -1, m_i) p_i^(m_(i-1)) q_i^(m_i)
     $
 
     This is known as the Negative Binomial Distribution:
@@ -466,29 +477,26 @@ Since we know $M_0 = 1$ we can recursively sample the avalanche size distributio
     
 ]
 
-By sampling All $M_i$ we can obtain the avalanche size sample:
+By sampling all $M_i$ we can obtain the avalanche size sample:
 $
     S = sum_(i=0)^N M_i, quad M_0=1.
 $
 
 This sampling method is implemented in Julia as follows:
 ```julia
-function negbin_sample_avalanche(N, R, P)
-    avch = zeros(P)
-    for i=1:P
-        D = 1
-        size = 1
-        for level=1:N-1
-            p = N / (R * (N - level) + N)
-            D = rand(NegativeBinomial(Int(D), p))
-            if D == 0
-                break
-            end
-            size += D
+using Distributions
+function negbin_sample_avalanche(N, R)
+    M = 1
+    size = 1
+    for level=1:N-1
+        p = N / (R * (N - level) + N)
+        M = rand(NegativeBinomial(M, p))
+        if M == 0
+            break
         end
-        avch[i] = size
+        size += M
     end
-    avch
+    return size
 end
 ```
 
